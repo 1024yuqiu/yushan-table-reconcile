@@ -1,33 +1,35 @@
 # Yushan · Table Reconcile
 
+English version: [README.en.md](README.en.md)
+
 [![CI](https://github.com/1024yuqiu/yushan-table-reconcile/actions/workflows/ci.yml/badge.svg)](https://github.com/1024yuqiu/yushan-table-reconcile/actions/workflows/ci.yml)
 
-> 中文简介：屿杉多表对账——在浏览器里把 2–5 个 Excel / CSV 文件互相对账，定位金额对不上、单边账和重复 ID，全程不上传文件。界面为中文，下文为英文说明。
+> 屿杉多表对账——在浏览器里把 2–5 个 Excel / CSV 文件互相对账，定位金额对不上、单边账和重复 ID，全程不上传文件。界面为中文。
 
-Reconcile 2–5 Excel / CSV files against each other and pinpoint amount mismatches, one-sided entries and duplicate IDs — entirely in the browser. No file is ever uploaded.
+把 2–5 个 Excel / CSV 文件互相对账，定位金额不一致、单边条目和重复 ID——全程在浏览器里完成。文件永远不会被上传。
 
-**Live demo**: https://excel.lazysudo.cn
+**在线演示**：https://excel.lazysudo.cn
 
-![Reconciliation results](docs/shots/live-result-1440.png)
+![对账结果](docs/shots/live-result-1440.png)
 
-## The problem
+## 要解决的问题
 
-Orders, payment records and invoices rarely share a format: IDs are written differently, amounts carry thousand separators, dates come in mixed layouts. Checking a few thousand rows by hand is slow and error-prone. Yushan turns the job into a four-step wizard — upload, map columns, set rules, review results — so the machine matches what it can and a human only looks at what is left.
+订单、付款记录和发票很少有相同的格式：ID 写法不一，金额带千分位分隔符，日期格式混杂。靠人工核对几千行既慢又容易出错。屿杉把这件事变成四步向导——上传、映射列、设规则、看结果——机器能对上的先对上，人只需要看剩下的部分。
 
-## Features
+## 功能
 
-- **Multi-file reconciliation** — load 2–5 spreadsheets (Excel / CSV) at once; the first file is the baseline, the rest are compared against it
-- **Column mapping** — ID, amount and date columns are guessed automatically and can be adjusted by hand
-- **Normalization rules** — trim trailing spaces, ignore case, unify full-/half-width characters, numeric ID normalization, amount tolerance; every rule is individually switchable
-- **Difference categories** — exact match / amount mismatch / field mismatch / one-sided entry / duplicate ID, with per-category counts and row-level detail
-- **Suspect pairs** — near-matching records are listed side by side for one-click accept or dismiss
-- **Annotation & export** — mark the handling status of each row, then export an Excel reconciliation report or a differences CSV
-- **Rule templates** — save a mapping + rule set as a template and reuse it for the next batch of the same tables
-- **Fully local** — parsing and matching run in a Web Worker; files never leave the browser and large files stay responsive
+- **多文件对账**——一次载入 2–5 个表格（Excel / CSV）；第一个文件为基准，其余文件与它比对
+- **列映射**——ID、金额和日期列自动猜测，也可以手动调整
+- **归一化规则**——去掉尾部空格、忽略大小写、统一全角/半角字符、数字 ID 归一化、金额容差；每条规则都可单独开关
+- **差异分类**——完全一致 / 金额不一致 / 字段不一致 / 单边条目 / 重复 ID，每类都有计数和逐行明细
+- **疑似配对**——接近匹配的记录并排列出，一键接受或忽略
+- **标注与导出**——给每行标记处理状态，然后导出 Excel 对账报告或差异 CSV
+- **规则模板**——把一套列映射＋规则存成模板，下一批同类表格直接复用
+- **完全本地**——解析和匹配在 Web Worker 里运行；文件不离开浏览器，大文件也不会卡住界面
 
-## Run locally
+## 本地运行
 
-Requires Node.js 18 or later.
+需要 Node.js 18 或更高版本。
 
 ```bash
 npm install
@@ -38,12 +40,12 @@ npm test           # unit tests (Vitest)
 npm run test:e2e   # end-to-end smoke tests (Playwright)
 ```
 
-## Tech stack
+## 技术栈
 
 React 18 · Vite · ExcelJS · SheetJS (xlsx) · PapaParse · Web Worker · Vitest · Playwright
 
-Two Excel libraries are used on purpose: SheetJS (`xlsx`) parses uploaded workbooks in the browser, and ExcelJS builds the styled export workbook. Note that SheetJS is installed from its official CDN distribution (`cdn.sheetjs.com`, the vendor's documented install source); if that host is unreachable, `npm install` will fail on that one package.
+两个 Excel 库是有意分工的：SheetJS（`xlsx`）在浏览器里解析上传的工作簿，ExcelJS 生成带样式的导出工作簿。注意 SheetJS 是从其官方 CDN 分发渠道安装的（`cdn.sheetjs.com`，即厂商文档注明的安装来源）；如果该主机不可达，`npm install` 会在这一个包上失败。
 
-## Disclaimer
+## 免责声明
 
-Portfolio demo project. The "Yushan" brand and all sample data are fictional and do not correspond to any real company or real accounts.
+作品集演示项目。「屿杉」品牌和全部示例数据均为虚构，不对应任何真实公司或真实账目。
