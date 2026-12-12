@@ -1,0 +1,30 @@
+{
+  "name": "yushan-table-reconcile",
+  "version": "2.0.0",
+  "private": true,
+  "description": "屿杉 多表对账：纯浏览器本地对账（作品集演示）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/licenses.mjs",
+    "preview": "vite preview --port 4179 --strictPort",
+    "test": "vitest run",
+    "test:e2e": "vitest run --config vitest.e2e.config.js",
+    "perf": "node scripts/perf.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "lucide-react": "^1.89.0",
+    "papaparse": "^5.7.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright": "^1.66.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
